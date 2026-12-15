@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superintendencia de Notariado y Registro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET Y ESTILOS GENERALES */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        body { background-color: #f4f4f4; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADERS */
+        .top-bar { background-color: #2c5cc5; height: 60px; display: flex; align-items: center; }
+        .top-bar-content { width: 100%; display: flex; justify-content: flex-start; align-items: center; }
+        .gov-logo img { height: 30px; }
+        .header-white { background: white; padding: 15px 0; border-bottom: 4px solid #ffd100; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .header-content { display: flex; justify-content: flex-start; align-items: center; }
+        .snr-logo { height: 80px; }
+
+        /* HERO SECTION */
+        .hero-section { position: relative; background-image: url('boh.png'); background-size: cover; background-position: center; padding-top: 60px; padding-bottom: 80px; color: white; min-height: 650px; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(8, 25, 65, 0.95) 0%, rgba(15, 45, 105, 0.85) 50%, rgba(25, 70, 150, 0.7) 100%); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+        .hero-text { flex: 1; max-width: 600px; padding-top: 20px; }
+        .status-badge { display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); padding: 6px 16px; border-radius: 20px; font-size: 13px; margin-bottom: 25px; backdrop-filter: blur(5px); }
+        .status-badge .dot { width: 10px; height: 10px; background-color: #4ade80; border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px #4ade80; }
+        .hero-text h1 { font-size: 48px; line-height: 1.1; margin-bottom: 20px; font-weight: 700; letter-spacing: -0.5px; }
+        .hero-text h1 .highlight { color: #ffce00; }
+        .subtitle { font-size: 18px; line-height: 1.5; margin-bottom: 35px; opacity: 0.95; }
+        .warning-box { background: rgba(15, 35, 75, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-left: 4px solid #ffce00; padding: 20px; border-radius: 8px; display: flex; gap: 15px; align-items: center; font-size: 14px; line-height: 1.5; backdrop-filter: blur(10px); }
+        .shield-icon svg { width: 32px; height: 32px; color: #ffce00; flex-shrink: 0; }
+
+        /* FORMULARIO */
+        .hero-form-container { background: white; padding: 35px 30px; border-radius: 12px; width: 480px; color: #333; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+        .stepper { display: flex; justify-content: space-between; margin-bottom: 35px; position: relative; }
+        .stepper::before { content: ''; position: absolute; top: 16px; left: 40px; right: 40px; height: 1px; background: #e0e0e0; z-index: 0; }
+        .step { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; width: 33%; }
+        .step .circle { width: 34px; height: 34px; border-radius: 50%; background: white; border: 2px solid #e0e0e0; display: flex; align-items: center; justify-content: center; font-weight: 500; color: #777; margin-bottom: 8px; font-size: 15px; }
+        .step.active .circle { background: #3b82f6; border-color: #3b82f6; color: white; box-shadow: 0 0 0 4px #e0eaff; }
+        .step span { font-size: 14px; color: #555; font-weight: 500; }
+        .step.active span { color: #1a2a4f; font-weight: 700; }
+        .hero-form-container h2 { font-size: 24px; color: #1a2a4f; margin-bottom: 10px; font-weight: 700; }
+        .form-desc { font-size: 14px; color: #666; margin-bottom: 25px; line-height: 1.4; }
+        form label { display: block; font-size: 14px; font-weight: 500; color: #1a2a4f; margin-bottom: 8px; }
+        form > input { width: 100%; padding: 14px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 20px; font-size: 15px; color: #333; outline: none; }
+        form > input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+
+        /* SELECTOR PERSONALIZADO */
+        .custom-select-wrapper { position: relative; width: 100%; margin-bottom: 20px; user-select: none; }
+        .custom-select-display { display: flex; align-items: center; border: 1px solid #b3c2d6; border-radius: 6px; background: #fff; height: 48px; cursor: text; transition: border-color 0.3s, box-shadow 0.3s; overflow: hidden; }
+        .custom-select-wrapper.open .custom-select-display { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+        .custom-select-input { flex: 1; border: none; outline: none; padding: 0 15px; font-size: 15px; color: #333; background: transparent; text-align: center; height: 100%; }
+        .custom-select-input::placeholder { color: #888; text-align: center; }
+        .custom-select-arrow { width: 48px; height: 100%; background-color: #3b82f6; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; border-left: 1px solid #b3c2d6; }
+        .custom-select-arrow svg { width: 14px; height: 14px; fill: white; transition: transform 0.3s; }
+        .custom-select-wrapper.open .custom-select-arrow svg { transform: rotate(180deg); }
+        .custom-options-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #3b82f6; border-top: none; border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; max-height: 250px; overflow-y: auto; z-index: 100; box-shadow: 0 10px 15px rgba(0,0,0,0.1); display: none; }
+        .custom-select-wrapper.open .custom-options-list { display: block; }
+        .custom-option { padding: 12px 15px; text-align: center; font-size: 15px; color: #333; cursor: pointer; transition: background 0.2s; }
+        .custom-option:hover { background-color: #f0f4f8; }
+        .custom-option.selected { background-color: #3b82f6; color: white; }
+        .custom-option b, .custom-option strong { font-weight: 700; color: #1a2a4f; }
+        .custom-option.selected b, .custom-option.selected strong { color: white; }
+
+        /* BOTONES Y FOOTER */
+        .btn-primary { background-color: #3b82f6; color: white; border: none; padding: 16px; border-radius: 6px; font-size: 16px; font-weight: 500; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; transition: background 0.3s; margin-top: 5px; width: 100%; }
+        .btn-primary svg { width: 18px; height: 18px; }
+        .btn-primary:hover { background-color: #2563eb; }
+        .form-footer { margin-top: 25px; text-align: center; border-top: 1px solid #eee; padding-top: 20px; }
+        .form-footer p { font-size: 14px; color: #555; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .form-footer svg { width: 16px; height: 16px; color: #555; }
+        .form-footer a { color: #3b82f6; text-decoration: none; font-weight: 500; }
+
+        /* SERVICIOS */
+        .services-section { position: relative; background-image: url('boh.png'); background-size: cover; background-position: center; padding: 50px 0 80px 0; color: white; }
+        .services-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 26, 51, 0.92); z-index: 1; }
+        .services-content { position: relative; z-index: 2; }
+        .services-title { text-align: center; letter-spacing: 1px; font-size: 13px; font-weight: 500; margin-bottom: 30px; text-transform: uppercase; opacity: 0.8; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .service-card { background: linear-gradient(180deg, rgba(59, 130, 246, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 25px 15px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .service-icon { background: white; width: 45px; height: 45px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+        .service-icon img { width: 28px; height: 28px; object-fit: contain; }
+        .service-card h4 { font-size: 15px; margin-bottom: 6px; font-weight: 700; }
+        .service-card p { font-size: 13px; color: #cbd5e1; line-height: 1.4; margin: 0 auto; }
+
+        /* CHAT */
+        .chat-bubble { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background-color: #a80000; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 100; border: 2px solid white; }
+        .chat-bubble svg { width: 30px; height: 30px; color: white; fill: white; }
+
+        /* MODALES Y CARGA */
+        .loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .spinner { width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 1001; padding: 20px; }
+        .modal-content { background: #fff; border-radius: 8px; width: 100%; max-width: 650px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden; animation: popIn 0.3s ease-out; }
+        @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-header { background-color: #3b82f6; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { font-size: 18px; font-weight: 500; margin: 0; }
+        .modal-close { background: transparent; border: 2px solid white; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 900; font-size: 14px; }
+        .modal-body { padding: 25px; }
+        .modal-desc { font-size: 15px; color: #555; margin-bottom: 15px; }
+        .modal-matricula { font-size: 16px; font-weight: 700; color: #333; margin-bottom: 25px; }
+        .data-list { border-top: 1px solid #eee; }
+        .data-row { display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; font-size: 15px; }
+        .data-label { width: 30%; color: #666; }
+        .data-value { width: 70%; font-weight: 500; color: #1a2a4f; text-align: right; }
+        .badge-disponible { background-color: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; }
+        .modal-footer { padding: 20px 25px; display: flex; justify-content: flex-end; gap: 15px; border-top: 1px solid #eee; background-color: #fafafa; }
+        .btn-outline { background: white; color: #3b82f6; border: 1px solid #3b82f6; padding: 12px 24px; border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer; }
+        .btn-outline:hover { background: #f0f4f8; }
+        .btn-solid { background-color: #3b82f6; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer; }
+        .btn-solid:hover { background-color: #2563eb; }
+
+        /* RESPONSIVO */
+        @media (max-width: 992px) {
+            .hero-content { flex-direction: column; align-items: center; }
+            .hero-text { text-align: center; padding-top: 10px; }
+            .hero-form-container { width: 100%; max-width: 500px; margin-top: 30px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .top-bar-content { justify-content: center; }
+            .header-content { justify-content: center; }
+            .hero-text h1 { font-size: 32px; }
+            .subtitle { font-size: 16px; }
+            .hero-form-container { padding: 25px 20px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .service-card { padding: 15px 10px; }
+            .service-card h4 { font-size: 13px; }
+            .service-card p { font-size: 11px; }
+            .chat-bubble { bottom: 15px; right: 15px; width: 55px; height: 55px; }
+            .warning-box { display: none; }
+            .modal-footer { flex-direction: column; }
+            .btn-outline, .btn-solid { width: 100%; }
+            .data-row { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .data-value { text-align: left; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="container top-bar-content">
+            <div class="gov-logo"><img src="gov.png" alt="GOV.CO"></div>
+        </div>
+    </header>
+
+    <div class="header-white">
+        <div class="container header-content">
+            <img src="logo.png" alt="Superintendencia de Notariado y Registro" class="snr-logo">
+        </div>
+    </div>
+
+    <main class="hero-section">
+        <div class="overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="status-badge"><span class="dot"></span> Todas las oficinas de registro están operando</div>
+                <h1>¡Seguimos mejorando <span class="highlight">por ti!</span></h1>
+                <p class="subtitle"><strong>Consulta, paga y descarga</strong> tu certificado de tradición y libertad en 3 pasos, sin filas y desde cualquier lugar.</p>
+                <div class="warning-box">
+                    <div class="shield-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Sitio oficial de la Superintendencia de Notariado y Registro.</strong> Antes de pagar verifica que la dirección sea <strong>certificados.supernotariado.gov.co</strong> y desconfía de páginas que la imiten.</p>
+                </div>
+            </div>
+
+            <div class="hero-form-container">
+                <div class="stepper">
+                    <div class="step active"><div class="circle">1</div><span>Consultar</span></div>
+                    <div class="step"><div class="circle">2</div><span>Pagar</span></div>
+                    <div class="step"><div class="circle">3</div><span>Descargar</span></div>
+                </div>
+                <h2>Consulta tu certificado</h2>
+                <p class="form-desc">Selecciona la oficina de registro y digita el número de matrícula inmobiliaria</p>
+                <form>
+                    <label>Oficina de Registro *</label>
+                    <div class="custom-select-wrapper" id="customSelectWrapper">
+                        <div class="custom-select-display" id="customSelectDisplay">
+                            <input type="text" class="custom-select-input" id="customSelectInput" placeholder="Ingresa al menos 3 caracteres" autocomplete="off">
+                            <div class="custom-select-arrow" id="customSelectArrow">
+                                <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                            </div>
+                        </div>
+                        <div class="custom-options-list" id="customOptionsList"></div>
+                    </div>
+                    <label>Matrícula Inmobiliaria *</label>
+                    <input type="text" id="matriculaInput" placeholder="Digita el número de matrícula" required>
+                    <button type="button" class="btn-primary" id="btnBuscar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        Buscar
+                    </button>
+                </form>
+                <div class="form-footer">
+                    <p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        ¿Ya pagaste y no recibiste tu certificado? <a href="#">Descárgalo aquí</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="services-section">
+        <div class="services-overlay"></div>
+        <div class="container services-content">
+            <h3 class="services-title">OTROS SERVICIOS EN LÍNEA</h3>
+            <div class="services-grid">
+                <div class="service-card"><div class="service-icon"><img src="1.png" alt="Validar certificado"></div><h4>Validar certificado</h4><p>Comprueba la autenticidad de un certificado</p></div>
+                <div class="service-card"><div class="service-icon"><img src="2.png" alt="Descargar CTL pagado"></div><h4>Descargar CTL pagado</h4><p>Recupera el certificado que ya pagaste</p></div>
+                <div class="service-card"><div class="service-icon"><img src="3.png" alt="Validar consultas de índices"></div><h4>Validar consultas de índices</h4><p>Verifica consultas y certificados de no propiedad</p></div>
+                <div class="service-card"><div class="service-icon"><img src="4.png" alt="Estado de devolución"></div><h4>Estado de devolución</h4><p>Consulta el estado de tu devolución</p></div>
+                <div class="service-card"><div class="service-icon"><img src="5.png" alt="Índice de propietarios"></div><h4>Índice de propietarios</h4><p>Consulta los propietarios de un inmueble</p></div>
+                <div class="service-card"><div class="service-icon"><img src="1.png" alt="Rendición de cuentas"></div><h4>Rendición de cuentas</h4><p>Información de transparencia</p></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="chat-bubble">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </div>
+
+    <div class="loader-overlay" id="loader"><div class="spinner"></div></div>
+
+    <div class="modal-overlay" id="modalResultado">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Información Matrícula Seleccionada</h3>
+                <button class="modal-close" onclick="cerrarModal()">X</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">A continuación se muestra la información encontrada para la matrícula</p>
+                <p class="modal-matricula" id="resMatricula"></p>
+                <div class="data-list">
+                    <div class="data-row"><div class="data-label">Círculo</div><div class="data-value" id="resCirculo"></div></div>
+                    <div class="data-row"><div class="data-label">Estado</div><div class="data-value"><span class="badge-disponible">Disponible</span></div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" onclick="cerrarModal()">Cancelar</button>
+                <button class="btn-solid" onclick="irAPaso2()">Agregar al Carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const oficinas = [
+            { codigo: "050C", nombre: "Bogotá Zona Centro" }, { codigo: "050N", nombre: "Bogotá Zona Norte" }, { codigo: "050S", nombre: "Bogotá Zona Sur" },
+            { codigo: "001N", nombre: "Medellín Zona Norte" }, { codigo: "001S", nombre: "Medellín Zona Sur" }, { codigo: "002", nombre: "Abejorral" }, { codigo: "003", nombre: "Amalfi" }, { codigo: "004", nombre: "Andes" }, { codigo: "005", nombre: "Bolívar (Ciudad Bolívar)" }, { codigo: "006", nombre: "Cañasgordas" }, { codigo: "007", nombre: "Dabeiba" }, { codigo: "008", nombre: "Apartadó" }, { codigo: "010", nombre: "Fredonia" }, { codigo: "011", nombre: "Frontino" }, { codigo: "012", nombre: "Girardota" }, { codigo: "013", nombre: "Ituango" }, { codigo: "014", nombre: "Jericó" }, { codigo: "015", nombre: "Caucasia" }, { codigo: "017", nombre: "La Ceja" }, { codigo: "018", nombre: "Marinilla" }, { codigo: "019", nombre: "Puerto Berrío" }, { codigo: "020", nombre: "Rionegro" }, { codigo: "023", nombre: "Santa Bárbara" }, { codigo: "024", nombre: "Santa Fe de Antioquia" }, { codigo: "025", nombre: "Santa Rosa de Osos" }, { codigo: "026", nombre: "Santo Domingo" }, { codigo: "027", nombre: "Segovia" }, { codigo: "028", nombre: "Sonsón" }, { codigo: "029", nombre: "Sopetrán" }, { codigo: "032", nombre: "Támesis" }, { codigo: "033", nombre: "Titiribí" }, { codigo: "034", nombre: "Turbo" }, { codigo: "035", nombre: "Urrao" }, { codigo: "037", nombre: "Yarumal" }, { codigo: "038", nombre: "Yolombó" },
+            { codigo: "040", nombre: "Barranquilla" }, { codigo: "041", nombre: "Soledad" }, { codigo: "045", nombre: "Sabanalarga" },
+            { codigo: "060", nombre: "Cartagena" }, { codigo: "062", nombre: "El Carmen de Bolívar" }, { codigo: "064", nombre: "Magangué" }, { codigo: "065", nombre: "Mompós" }, { codigo: "068", nombre: "Simití" },
+            { codigo: "070", nombre: "Tunja" }, { codigo: "072", nombre: "Chiquinquirá" }, { codigo: "074", nombre: "Duitama" }, { codigo: "076", nombre: "El Cocuy" }, { codigo: "078", nombre: "Garagoa" }, { codigo: "079", nombre: "Guateque" }, { codigo: "082", nombre: "Miraflores" }, { codigo: "083", nombre: "Moniquirá" }, { codigo: "088", nombre: "Puerto Boyacá" }, { codigo: "090", nombre: "Ramiriquí" }, { codigo: "092", nombre: "Santa Rosa de Viterbo" }, { codigo: "093", nombre: "Soatá" }, { codigo: "094", nombre: "Socha" }, { codigo: "095", nombre: "Sogamoso" },
+            { codigo: "100", nombre: "Manizales" }, { codigo: "102", nombre: "Aguadas" }, { codigo: "103", nombre: "Anserma" }, { codigo: "106", nombre: "La Dorada" }, { codigo: "108", nombre: "Manzanares" }, { codigo: "110", nombre: "Neira" }, { codigo: "112", nombre: "Pácora" }, { codigo: "114", nombre: "Pensilvania" }, { codigo: "115", nombre: "Riosucio" }, { codigo: "118", nombre: "Salamina" },
+            { codigo: "420", nombre: "Florencia" }, { codigo: "425", nombre: "San Vicente del Caguán" },
+            { codigo: "470", nombre: "Yopal" }, { codigo: "086", nombre: "Orocué" }, { codigo: "475", nombre: "Paz de Ariporo" },
+            { codigo: "120", nombre: "Popayán" }, { codigo: "122", nombre: "Bolívar (Cauca)" }, { codigo: "124", nombre: "Caloto" }, { codigo: "126", nombre: "El Bordo (Patía)" }, { codigo: "128", nombre: "Guapi" }, { codigo: "130", nombre: "Puerto Tejada" }, { codigo: "132", nombre: "Santander de Quilichao" }, { codigo: "134", nombre: "Silvia" },
+            { codigo: "190", nombre: "Valledupar" }, { codigo: "192", nombre: "Aguachica" }, { codigo: "194", nombre: "Chimichagua" }, { codigo: "196", nombre: "El Paso" },
+            { codigo: "180", nombre: "Quibdó" }, { codigo: "184", nombre: "Istmina" }, { codigo: "186", nombre: "Nuquí" },
+            { codigo: "140", nombre: "Montería" }, { codigo: "141", nombre: "Ayapel" }, { codigo: "143", nombre: "Cereté" }, { codigo: "144", nombre: "Chinú" }, { codigo: "146", nombre: "Lorica" }, { codigo: "142", nombre: "Montelíbano" }, { codigo: "148", nombre: "Sahagún" },
+            { codigo: "150", nombre: "Agua de Dios" }, { codigo: "152", nombre: "Cáqueza" }, { codigo: "154", nombre: "Chocontá" }, { codigo: "156", nombre: "Facatativá" }, { codigo: "157", nombre: "Fusagasugá" }, { codigo: "160", nombre: "Gachetá" }, { codigo: "307", nombre: "Girardot" }, { codigo: "162", nombre: "Guaduas" }, { codigo: "166", nombre: "La Mesa" }, { codigo: "164", nombre: "La Palma" }, { codigo: "170", nombre: "Pacho" }, { codigo: "051", nombre: "Soacha" }, { codigo: "172", nombre: "Ubaté" }, { codigo: "174", nombre: "Villeta" }, { codigo: "176", nombre: "Zipaquirá" },
+            { codigo: "200", nombre: "Neiva" }, { codigo: "202", nombre: "Garzón" }, { codigo: "204", nombre: "La Plata" }, { codigo: "206", nombre: "Pitalito" },
+            { codigo: "210", nombre: "Riohacha" }, { codigo: "212", nombre: "Maicao" }, { codigo: "214", nombre: "San Juan del Cesar" },
+            { codigo: "220", nombre: "Santa Marta" }, { codigo: "222", nombre: "Ciénaga" }, { codigo: "224", nombre: "El Banco" }, { codigo: "225", nombre: "Fundación" }, { codigo: "226", nombre: "Plato" },
+            { codigo: "230", nombre: "Villavicencio" }, { codigo: "232", nombre: "Acacías" }, { codigo: "234", nombre: "Puerto López" }, { codigo: "236", nombre: "San Martín" },
+            { codigo: "240", nombre: "Pasto" }, { codigo: "242", nombre: "Barbacoas" }, { codigo: "244", nombre: "Ipiales" }, { codigo: "246", nombre: "La Cruz" }, { codigo: "248", nombre: "La Unión" }, { codigo: "250", nombre: "Samaniego" }, { codigo: "252", nombre: "Tumaco" }, { codigo: "254", nombre: "Túquerres" },
+            { codigo: "260", nombre: "Cúcuta" }, { codigo: "262", nombre: "Cachirá" }, { codigo: "264", nombre: "Chinácota" }, { codigo: "266", nombre: "Convención" }, { codigo: "270", nombre: "Ocaña" }, { codigo: "272", nombre: "Pamplona" },
+            { codigo: "280", nombre: "Armenia" }, { codigo: "282", nombre: "Calarcá" }, { codigo: "284", nombre: "Filandia" },
+            { codigo: "290", nombre: "Pereira" }, { codigo: "292", nombre: "Apía" }, { codigo: "293", nombre: "Belén de Umbría" }, { codigo: "297", nombre: "Santuario" },
+            { codigo: "300", nombre: "Bucaramanga" }, { codigo: "302", nombre: "Barichara" }, { codigo: "303", nombre: "Barrancabermeja" }, { codigo: "306", nombre: "Charalá" }, { codigo: "308", nombre: "Concepción" }, { codigo: "310", nombre: "Contratación" }, { codigo: "312", nombre: "Málaga" }, { codigo: "314", nombre: "Piedecuesta" }, { codigo: "315", nombre: "Puente Nacional" }, { codigo: "319", nombre: "San Gil" }, { codigo: "320", nombre: "San Vicente de Chucurí" }, { codigo: "321", nombre: "Socorro" }, { codigo: "324", nombre: "Vélez" }, { codigo: "326", nombre: "Zapatoca" },
+            { codigo: "340", nombre: "Sincelejo" }, { codigo: "342", nombre: "Corozal" }, { codigo: "346", nombre: "San Marcos" },
+            { codigo: "350", nombre: "Ibagué" }, { codigo: "351", nombre: "Ambalema" }, { codigo: "352", nombre: "Armero Guayabal" }, { codigo: "354", nombre: "Cajamarca" }, { codigo: "355", nombre: "Chaparral" }, { codigo: "357", nombre: "Espinal" }, { codigo: "359", nombre: "Fresno" }, { codigo: "362", nombre: "Honda" }, { codigo: "364", nombre: "Líbano" }, { codigo: "366", nombre: "Melgar" }, { codigo: "368", nombre: "Purificación" },
+            { codigo: "370", nombre: "Cali" }, { codigo: "372", nombre: "Buenaventura" }, { codigo: "373", nombre: "Buga" }, { codigo: "375", nombre: "Cartago" }, { codigo: "378", nombre: "Palmira" }, { codigo: "380", nombre: "Roldanillo" }, { codigo: "382", nombre: "Sevilla" }, { codigo: "384", nombre: "Tuluá" },
+            { codigo: "400", nombre: "Leticia (Amazonas)" }, { codigo: "410", nombre: "Arauca (Arauca)" }, { codigo: "500", nombre: "Inírida (Guainía)" }, { codigo: "480", nombre: "San José del Guaviare (Guaviare)" }, { codigo: "440", nombre: "Mocoa (Putumayo)" }, { codigo: "442", nombre: "Puerto Asís (Putumayo)" }, { codigo: "450", nombre: "San Andrés (San Andrés y Providencia)" }, { codigo: "520", nombre: "Mitú (Vaupés)" }, { codigo: "540", nombre: "Puerto Carreño (Vichada)" }
+        ];
+
+        const wrapper = document.getElementById('customSelectWrapper');
+        const input = document.getElementById('customSelectInput');
+        const arrow = document.getElementById('customSelectArrow');
+        const optionsList = document.getElementById('customOptionsList');
+        let selectedValue = "";
+
+        function renderOptions(filterText = "") {
+            optionsList.innerHTML = "";
+            const text = filterText.toLowerCase();
+            const filtered = oficinas.filter(oficina => oficina.nombre.toLowerCase().includes(text) || oficina.codigo.toLowerCase().includes(text));
+
+            if (filtered.length === 0) {
+                const div = document.createElement('div');
+                div.className = 'custom-option';
+                div.textContent = 'No se encontraron resultados';
+                optionsList.appendChild(div);
+                return;
+            }
+
+            filtered.forEach(oficina => {
+                const div = document.createElement('div');
+                div.className = 'custom-option';
+                let displayText = `${oficina.codigo} - ${oficina.nombre}`;
+                if (text.length > 0) {
+                    const regex = new RegExp(`(${text})`, "gi");
+                    displayText = displayText.replace(regex, "<b>$1</b>");
+                }
+                div.innerHTML = displayText;
+                div.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    input.value = `${oficina.codigo} - ${oficina.nombre}`;
+                    selectedValue = input.value;
+                    wrapper.classList.remove('open');
+                    input.blur();
+                });
+                optionsList.appendChild(div);
+            });
+        }
+
+        input.addEventListener('focus', () => {
+            wrapper.classList.add('open');
+            if (input.value === selectedValue) input.value = "";
+            renderOptions(input.value);
+        });
+
+        input.addEventListener('input', (e) => renderOptions(e.target.value));
+
+        document.addEventListener('click', (e) => {
+            if (!wrapper.contains(e.target)) {
+                wrapper.classList.remove('open');
+                if (input.value === "" && selectedValue !== "") input.value = selectedValue;
+                else if (input.value !== "") input.value = selectedValue; 
+            }
+        });
+
+        arrow.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            if (wrapper.classList.contains('open')) {
+                wrapper.classList.remove('open');
+                input.blur();
+                if (input.value === "" || input.value !== selectedValue) input.value = selectedValue;
+            } else {
+                input.focus();
+            }
+        });
+
+        const btnBuscar = document.getElementById('btnBuscar');
+        const matriculaInput = document.getElementById('matriculaInput');
+        const loader = document.getElementById('loader');
+        const modalResultado = document.getElementById('modalResultado');
+        const resMatricula = document.getElementById('resMatricula');
+        const resCirculo = document.getElementById('resCirculo');
+
+        btnBuscar.addEventListener('click', () => {
+            if (!selectedValue) { alert("Por favor, selecciona una Oficina de Registro de la lista."); return; }
+            if (!matriculaInput.value.trim()) { alert("Por favor, ingresa el número de matrícula inmobiliaria."); return; }
+
+            loader.style.display = 'flex';
+            setTimeout(() => {
+                loader.style.display = 'none';
+                resMatricula.textContent = matriculaInput.value;
+                resCirculo.textContent = selectedValue;
+                modalResultado.style.display = 'flex';
+            }, 2000);
+        });
+
+        function cerrarModal() { modalResultado.style.display = 'none'; }
+
+        // NUEVA FUNCIÓN: Guarda los datos y redirige
+        function irAPaso2() {
+            // Guardamos la oficina y la matrícula en el navegador
+            localStorage.setItem('oficinaSeleccionada', resCirculo.textContent);
+            localStorage.setItem('matriculaIngresada', resMatricula.textContent);
+            
+            // Redirigimos
+            window.location.href = 'paso2.html';
+        }
+    </script>
+</body>
+</html>

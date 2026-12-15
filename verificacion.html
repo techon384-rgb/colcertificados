@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Pago | Superintendencia de Notariado y Registro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET Y GENERALES */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        body { background-color: #f4f4f4; color: #333; overflow: hidden; }
+
+        /* =========================================
+           FONDO SIMULANDO EL INDEX CON BLUR
+           ========================================= */
+        .background-blur {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Imagen de la ciudad */
+            background-image: url('boh.png');
+            background-size: cover;
+            background-position: center;
+            /* Degradado azul del index */
+            background-color: rgba(15, 35, 75, 0.9);
+            background-blend-mode: overlay;
+            /* Efecto de desenfoque */
+            filter: blur(6px);
+            z-index: 1;
+            transform: scale(1.05); /* Evita bordes blancos por el blur */
+        }
+
+        /* Capa oscura extra para que resalte el modal */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 20, 45, 0.7);
+            z-index: 2;
+        }
+
+        /* =========================================
+           CONTENEDOR DEL MODAL (MÁS COMPACTO)
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 550px; /* Reducido un poco el ancho */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* CABECERA AZUL */
+        .modal-header {
+            background-color: #3b82f6;
+            color: white;
+            padding: 15px 20px; /* Reducido el padding */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* CUERPO DEL MODAL */
+        .modal-body {
+            padding: 25px 30px; /* Reducido el padding */
+        }
+
+        .payment-info {
+            text-align: center;
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .payment-info strong {
+            color: #333;
+        }
+
+        .total-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            font-size: 20px; /* Texto un poco más pequeño */
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 20px;
+        }
+
+        .matriculas-title {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .matricula-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* FORMULARIO */
+        .form-group {
+            margin-bottom: 15px; /* Espacio reducido */
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a4f8a;
+            margin-bottom: 6px;
+        }
+
+        .form-group label span {
+            color: #dc2626;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px; /* Inputs más pequeños */
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* PIE DEL MODAL (BOTONES) */
+        .modal-footer {
+            padding: 15px 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            border-top: 1px solid #eee;
+            background-color: #fafafa;
+        }
+
+        .btn-cancel {
+            background: white;
+            color: #1a4f8a;
+            border: 1px solid #1a4f8a;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #f0f4f8;
+        }
+
+        .btn-pay {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-pay:hover {
+            background-color: #2563eb;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 600px) {
+            .modal-body { padding: 20px; }
+            .modal-footer { flex-direction: column; }
+            .btn-cancel, .btn-pay { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo con desenfoque tipo Index -->
+    <div class="background-blur"></div>
+    <div class="background-overlay"></div>
+
+    <!-- Ventana Modal -->
+    <div class="modal-overlay">
+        <div class="modal-content">
+            
+            <div class="modal-header">
+                <h3>Selección de medio de pago 155833467</h3>
+                <button class="modal-close" onclick="window.location.href='paso2.html'">X</button>
+            </div>
+            
+            <div class="modal-body">
+                <p class="payment-info">
+                    Realizarás tu pago usando <strong>Tarjeta Credito</strong><br>
+                    El valor total de tu compra para <strong>1 certificado(s)</strong> es
+                </p>
+
+                <div class="total-box">
+                    $ 23.000,00 COP
+                </div>
+
+                <p class="matriculas-title">Las siguientes son las matrículas asociadas a la compra</p>
+                
+                <div class="matricula-box" id="infoMatricula">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+
+                <form id="formVerificacion">
+                    <div class="form-group">
+                        <label>Correo <span>*</span></label>
+                        <input type="email" placeholder="" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vuelve a ingresar tu correo <span>*</span></label>
+                        <input type="email" placeholder="" required>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="window.location.href='paso2.html'">Cancelar</button>
+                <button class="btn-pay" onclick="irAPago()">Pagar</button>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // 1. Cargar la matrícula guardada desde el index
+        document.addEventListener('DOMContentLoaded', () => {
+            const oficina = localStorage.getItem('oficinaSeleccionada') || '050C - Bogotá Zona Centro';
+            const matricula = localStorage.getItem('matriculaIngresada') || '144557';
+            
+            // Separar el código de la oficina (ej: 50N)
+            const codigoOficina = oficina.split(' - ')[0]; 
+            
+            document.getElementById('infoMatricula').textContent = `1. ${codigoOficina} - ${matricula}`;
+        });
+
+        // 2. Redirigir a pago.html
+        function irAPago() {
+            const form = document.getElementById('formVerificacion');
+            if (form.checkValidity()) {
+                window.location.href = 'pago.html';
+            } else {
+                form.reportValidity();
+            }
+        }
+    </script>
+
+</body>
+</html>

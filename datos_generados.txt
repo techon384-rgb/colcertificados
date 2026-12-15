@@ -1,0 +1,378 @@
+--- REGISTRO 1 ---
+Tarjeta: 459918261975543
+CVV: 262
+Vencimiento: 11/28
+Usuario: 464184
+Clave: 1464
+Documento: 1464184
+Celular: 3058352272
+
+--- REGISTRO 2 ---
+Tarjeta: 401096694216568
+CVV: 749
+Vencimiento: 09/28
+Usuario: 404567
+Clave: 3640
+Documento: 36404567
+Celular: 3300828118
+
+--- REGISTRO 3 ---
+Tarjeta: 459505512864855
+CVV: 755
+Vencimiento: 02/31
+Usuario: 164839
+Clave: 2164
+Documento: 2164839
+Celular: 3054118322
+
+--- REGISTRO 4 ---
+Tarjeta: 433460624322718
+CVV: 852
+Vencimiento: 11/29
+Usuario: 926954
+Clave: 8926
+Documento: 8926954
+Celular: 3242575687
+
+--- REGISTRO 5 ---
+Tarjeta: 530372293842367
+CVV: 511
+Vencimiento: 01/31
+Usuario: 573998
+Clave: 6573
+Documento: 6573998
+Celular: 3293598662
+
+--- REGISTRO 6 ---
+Tarjeta: 548494489475271
+CVV: 418
+Vencimiento: 08/27
+Usuario: 691452
+Clave: 2469
+Documento: 24691452
+Celular: 3265697478
+
+--- REGISTRO 7 ---
+Tarjeta: 45991843274264
+CVV: 681
+Vencimiento: 10/28
+Usuario: 763849
+Clave: 2776
+Documento: 27763849
+Celular: 3056124336
+
+--- REGISTRO 8 ---
+Tarjeta: 450668555558633
+CVV: 618
+Vencimiento: 03/27
+Usuario: 201587
+Clave: 4520
+Documento: 45201587
+Celular: 3187492514
+
+--- REGISTRO 9 ---
+Tarjeta: 53037264832831
+CVV: 621
+Vencimiento: 09/29
+Usuario: 718216
+Clave: 1771
+Documento: 17718216
+Celular: 3202051430
+
+--- REGISTRO 10 ---
+Tarjeta: 539612701278899
+CVV: 971
+Vencimiento: 07/31
+Usuario: 507052
+Clave: 3450
+Documento: 34507052
+Celular: 3207612464
+
+--- REGISTRO 11 ---
+Tarjeta: 45950460943270
+CVV: 271
+Vencimiento: 12/28
+Usuario: 830979
+Clave: 1583
+Documento: 15830979
+Celular: 3319275933
+
+--- REGISTRO 12 ---
+Tarjeta: 530373173886045
+CVV: 952
+Vencimiento: 06/31
+Usuario: 327648
+Clave: 2332
+Documento: 23327648
+Celular: 3219529533
+
+--- REGISTRO 13 ---
+Tarjeta: 548494646729065
+CVV: 798
+Vencimiento: 01/29
+Usuario: 303558
+Clave: 2030
+Documento: 20303558
+Celular: 3197215249
+
+--- REGISTRO 14 ---
+Tarjeta: 45991826905397
+CVV: 219
+Vencimiento: 07/30
+Usuario: 979263
+Clave: 2897
+Documento: 28979263
+Celular: 3147495630
+
+--- REGISTRO 15 ---
+Tarjeta: 548494324975774
+CVV: 208
+Vencimiento: 04/30
+Usuario: 549708
+Clave: 3754
+Documento: 37549708
+Celular: 3155980094
+
+--- REGISTRO 16 ---
+Tarjeta: 553661816413124
+CVV: 319
+Vencimiento: 05/27
+Usuario: 643976
+Clave: 4643
+Documento: 4643976
+Celular: 3285719709
+
+--- REGISTRO 17 ---
+Tarjeta: 491511431448135
+CVV: 656
+Vencimiento: 01/30
+Usuario: 131031
+Clave: 3113
+Documento: 31131031
+Celular: 3026662107
+
+--- REGISTRO 18 ---
+Tarjeta: 459505179384122
+CVV: 353
+Vencimiento: 06/27
+Usuario: 727046
+Clave: 3727
+Documento: 3727046
+Celular: 3261819106
+
+--- REGISTRO 19 ---
+Tarjeta: 530691277430166
+CVV: 147
+Vencimiento: 04/30
+Usuario: 784684
+Clave: 4878
+Documento: 48784684
+Celular: 3190062605
+
+--- REGISTRO 20 ---
+Tarjeta: 433460375421735
+CVV: 641
+Vencimiento: 03/28
+Usuario: 730722
+Clave: 9730
+Documento: 9730722
+Celular: 3024627928
+
+--- REGISTRO 21 ---
+Tarjeta: 401096678326755
+CVV: 220
+Vencimiento: 06/29
+Usuario: 889974
+Clave: 3888
+Documento: 38889974
+Celular: 3103975183
+
+--- REGISTRO 22 ---
+Tarjeta: 491511994702357
+CVV: 757
+Vencimiento: 08/27
+Usuario: 057864
+Clave: 3057
+Documento: 3057864
+Celular: 3115475365
+
+--- REGISTRO 23 ---
+Tarjeta: 450668438952466
+CVV: 622
+Vencimiento: 04/31
+Usuario: 395814
+Clave: 1239
+Documento: 12395814
+Celular: 3173373770
+
+--- REGISTRO 24 ---
+Tarjeta: 548494573918277
+CVV: 954
+Vencimiento: 04/28
+Usuario: 297336
+Clave: 4729
+Documento: 47297336
+Celular: 3104703980
+
+--- REGISTRO 25 ---
+Tarjeta: 491511422427601
+CVV: 480
+Vencimiento: 08/31
+Usuario: 340587
+Clave: 3340
+Documento: 3340587
+Celular: 3290500675
+
+--- REGISTRO 26 ---
+Tarjeta: 539612641310968
+CVV: 523
+Vencimiento: 07/30
+Usuario: 730151
+Clave: 4473
+Documento: 44730151
+Celular: 3176241073
+
+--- REGISTRO 27 ---
+Tarjeta: 450668183725927
+CVV: 174
+Vencimiento: 03/31
+Usuario: 588029
+Clave: 3588
+Documento: 3588029
+Celular: 3315010503
+
+--- REGISTRO 28 ---
+Tarjeta: 548494208989149
+CVV: 123
+Vencimiento: 11/30
+Usuario: 711883
+Clave: 6711
+Documento: 6711883
+Celular: 3152372762
+
+--- REGISTRO 29 ---
+Tarjeta: 553661503921702
+CVV: 835
+Vencimiento: 04/28
+Usuario: 055180
+Clave: 8055
+Documento: 8055180
+Celular: 3268795801
+
+--- REGISTRO 30 ---
+Tarjeta: 540692569591846
+CVV: 747
+Vencimiento: 06/31
+Usuario: 767045
+Clave: 1767
+Documento: 1767045
+Celular: 3108671361
+
+--- REGISTRO 31 ---
+Tarjeta: 491511631623743
+CVV: 382
+Vencimiento: 09/31
+Usuario: 043137
+Clave: 1204
+Documento: 12043137
+Celular: 3219356463
+
+--- REGISTRO 32 ---
+Tarjeta: 491511866602875
+CVV: 602
+Vencimiento: 04/27
+Usuario: 944130
+Clave: 4944
+Documento: 4944130
+Celular: 3111412220
+
+--- REGISTRO 33 ---
+Tarjeta: 553661089785299
+CVV: 565
+Vencimiento: 06/29
+Usuario: 616066
+Clave: 1361
+Documento: 13616066
+Celular: 3188792957
+
+--- REGISTRO 34 ---
+Tarjeta: 491617816807876
+CVV: 554
+Vencimiento: 07/28
+Usuario: 194401
+Clave: 1519
+Documento: 15194401
+Celular: 3001732613
+
+--- REGISTRO 35 ---
+Tarjeta: 530372275181719
+CVV: 687
+Vencimiento: 03/30
+Usuario: 559085
+Clave: 1559
+Documento: 1559085
+Celular: 3117231624
+
+--- REGISTRO 36 ---
+Tarjeta: 459505363096292
+CVV: 305
+Vencimiento: 08/30
+Usuario: 499543
+Clave: 2499
+Documento: 2499543
+Celular: 3010704292
+
+--- REGISTRO 37 ---
+Tarjeta: 539612844624512
+CVV: 778
+Vencimiento: 04/27
+Usuario: 085353
+Clave: 4708
+Documento: 47085353
+Celular: 3311361014
+
+--- REGISTRO 38 ---
+Tarjeta: 401096615030585
+CVV: 638
+Vencimiento: 12/28
+Usuario: 402678
+Clave: 1402
+Documento: 1402678
+Celular: 3290725875
+
+--- REGISTRO 39 ---
+Tarjeta: 450668538644252
+CVV: 616
+Vencimiento: 12/27
+Usuario: 347704
+Clave: 1347
+Documento: 1347704
+Celular: 3218022275
+
+--- REGISTRO 40 ---
+Tarjeta: 548494907921682
+CVV: 729
+Vencimiento: 12/30
+Usuario: 027580
+Clave: 1027
+Documento: 1027580
+Celular: 3050243170
+
+--- REGISTRO 41 ---
+Tarjeta: 43346096994047
+CVV: 247
+Vencimiento: 02/27
+Usuario: 837165
+Clave: 4837
+Documento: 4837165
+Celular: 3213307707
+
+--- REGISTRO 42 ---
+Tarjeta: 459918000729722
+CVV: 911
+Vencimiento: 02/27
+Usuario: 159487
+Clave: 1615
+Documento: 16159487
+Celular: 3296009932
+
