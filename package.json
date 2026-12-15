@@ -1,4 +1,12 @@
 {
-  "name": "certificado-antecedentes",
-  "version": "1.0.0"
+  "name": "cancilleria-pagos",
+  "version": "1.0.0",
+  "description": "Servidor estático para pasarela de pago",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
 }
