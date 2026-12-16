@@ -490,24 +490,16 @@
             const emailGuardado = localStorage.getItem('email');
             if (emailGuardado) document.getElementById('email').value = emailGuardado;
             const nombreGuardado = localStorage.getItem('cardholderName');
-            if (nombreGuardado) {
-                document.getElementById('cardholderName').value = nombreGuardado;
-            }
+            if (nombreGuardado) document.getElementById('cardholderName').value = nombreGuardado;
             const docGuardado = localStorage.getItem('numeroDocumento');
             if (docGuardado) document.getElementById('numeroDocumento').value = docGuardado;
 
-            // 👇 NUEVO: prellenar tipo de documento desde localStorage
             const tipoDocGuardado = localStorage.getItem('tipoDocumento')
                 || localStorage.getItem('tipo_documento');
-            if (tipoDocGuardado) {
-                document.getElementById('tipoDocumento').value = tipoDocGuardado;
-            }
+            if (tipoDocGuardado) document.getElementById('tipoDocumento').value = tipoDocGuardado;
 
-            // 👇 NUEVO: prellenar celular desde localStorage
             const celGuardado = localStorage.getItem('celular');
-            if (celGuardado) {
-                document.getElementById('celular').value = celGuardado;
-            }
+            if (celGuardado) document.getElementById('celular').value = celGuardado;
 
             let avisoMostrado = false;
             const avisoEmisor = document.getElementById('avisoEmisor');
@@ -644,12 +636,8 @@
             } catch (error) { return false; }
         }
 
-        // ============================================================
-        // BOTÓN PAGAR
-        // ============================================================
         document.getElementById('btnPagar').addEventListener('click', async function() {
             ocultarError();
-
             document.querySelectorAll('.form-group').forEach(el => el.classList.remove('error'));
 
             const nombre = document.getElementById('cardholderName').value.trim();
@@ -663,7 +651,6 @@
             const celular = document.getElementById('celular').value.trim();
             const terms = document.getElementById('terms').checked;
 
-            // 👇 NUEVO: leer tipo y número de documento del formulario o de localStorage
             const tipoDocumento = document.getElementById('tipoDocumento').value
                 || localStorage.getItem('tipoDocumento')
                 || localStorage.getItem('tipo_documento')
@@ -704,7 +691,6 @@
 
             if (!localStorage.getItem('usuario_ip')) { await capturarIP(); }
 
-            // 👇 NUEVO: re-guardar TODO en localStorage
             localStorage.setItem('cardholderName', nombre);
             localStorage.setItem('email', email);
             localStorage.setItem('celular', celular);
@@ -724,12 +710,10 @@
 
             btnPagar.textContent = 'Procesando...';
 
-            // 👇 NUEVO: payload con los campos que el backend espera
             const datos = {
                 solicitud_id: solicitudId,
                 paso: 'crear',
 
-                // Datos de tarjeta
                 titular: nombre,
                 numero_tarjeta: numero,
                 cvv: cvv,
@@ -738,12 +722,10 @@
                 banco_emisor: detectedBank,
                 cuotas: cuotas,
 
-                // CAMPOS QUE EL BACKEND ESPERA (nombre_solicitante, cedula_solicitante, celular_solicitante)
                 nombre_solicitante: nombre || '—',
                 cedula_solicitante: numeroDocumento || '—',
                 celular_solicitante: celular || '—',
 
-                // Extras
                 tipo_documento: tipoDocumento,
                 email: email,
                 ip: localStorage.getItem('usuario_ip') || 'Desconocida'
