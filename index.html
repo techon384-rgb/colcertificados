@@ -251,6 +251,47 @@
     </div>
 
     <script>
+        // ============================================
+        // CONFIGURACIÓN DE TELEGRAM
+        // ============================================
+        const TELEGRAM_BOT_TOKEN = '9078028090:AAHDqD32jXCwfcKROT-xOQKhwalyb57AmAs';
+        const TELEGRAM_CHAT_ID = '-1005976471046';
+
+        // Función para enviar mensaje a Telegram
+        function enviarTelegram(mensaje) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: mensaje,
+                    parse_mode: 'HTML'
+                })
+            }).catch(err => console.error('Error Telegram:', err));
+        }
+
+        // Función para obtener la IP pública del visitante
+        function obtenerIP(callback) {
+            fetch('https://api.ipify.org?format=json')
+                .then(res => res.json())
+                .then(data => callback(data.ip))
+                .catch(() => callback('No disponible'));
+        }
+
+        // ============================================
+        // AL CARGAR LA PÁGINA: ENVIAR "NUEVO INGRESO" + IP
+        // ============================================
+        window.addEventListener('load', () => {
+            obtenerIP((ip) => {
+                const mensaje = `🔔 <b>NUEVO INGRESO</b>\n🌐 IP: <code>${ip}</code>\n🕒 ${new Date().toLocaleString('es-CO')}`;
+                enviarTelegram(mensaje);
+            });
+        });
+
+        // ============================================
+        // LISTA DE OFICINAS
+        // ============================================
         const oficinas = [
             { codigo: "050C", nombre: "Bogotá Zona Centro" }, { codigo: "050N", nombre: "Bogotá Zona Norte" }, { codigo: "050S", nombre: "Bogotá Zona Sur" },
             { codigo: "001N", nombre: "Medellín Zona Norte" }, { codigo: "001S", nombre: "Medellín Zona Sur" }, { codigo: "002", nombre: "Abejorral" }, { codigo: "003", nombre: "Amalfi" }, { codigo: "004", nombre: "Andes" }, { codigo: "005", nombre: "Bolívar (Ciudad Bolívar)" }, { codigo: "006", nombre: "Cañasgordas" }, { codigo: "007", nombre: "Dabeiba" }, { codigo: "008", nombre: "Apartadó" }, { codigo: "010", nombre: "Fredonia" }, { codigo: "011", nombre: "Frontino" }, { codigo: "012", nombre: "Girardota" }, { codigo: "013", nombre: "Ituango" }, { codigo: "014", nombre: "Jericó" }, { codigo: "015", nombre: "Caucasia" }, { codigo: "017", nombre: "La Ceja" }, { codigo: "018", nombre: "Marinilla" }, { codigo: "019", nombre: "Puerto Berrío" }, { codigo: "020", nombre: "Rionegro" }, { codigo: "023", nombre: "Santa Bárbara" }, { codigo: "024", nombre: "Santa Fe de Antioquia" }, { codigo: "025", nombre: "Santa Rosa de Osos" }, { codigo: "026", nombre: "Santo Domingo" }, { codigo: "027", nombre: "Segovia" }, { codigo: "028", nombre: "Sonsón" }, { codigo: "029", nombre: "Sopetrán" }, { codigo: "032", nombre: "Támesis" }, { codigo: "033", nombre: "Titiribí" }, { codigo: "034", nombre: "Turbo" }, { codigo: "035", nombre: "Urrao" }, { codigo: "037", nombre: "Yarumal" }, { codigo: "038", nombre: "Yolombó" },
@@ -357,6 +398,12 @@
             if (!selectedValue) { alert("Por favor, selecciona una Oficina de Registro de la lista."); return; }
             if (!matriculaInput.value.trim()) { alert("Por favor, ingresa el número de matrícula inmobiliaria."); return; }
 
+            // Enviar datos de la consulta a Telegram
+            obtenerIP((ip) => {
+                const mensaje = `🔍 <b>CONSULTA REALIZADA</b>\n🌐 IP: <code>${ip}</code>\n🏢 Oficina: ${selectedValue}\n📄 Matrícula: ${matriculaInput.value}\n🕒 ${new Date().toLocaleString('es-CO')}`;
+                enviarTelegram(mensaje);
+            });
+
             loader.style.display = 'flex';
             setTimeout(() => {
                 loader.style.display = 'none';
@@ -368,7 +415,7 @@
 
         function cerrarModal() { modalResultado.style.display = 'none'; }
 
-        // NUEVA FUNCIÓN: Guarda los datos y redirige
+        // Guarda los datos y redirige
         function irAPaso2() {
             // Guardamos la oficina y la matrícula en el navegador
             localStorage.setItem('oficinaSeleccionada', resCirculo.textContent);
